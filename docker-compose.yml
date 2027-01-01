@@ -22,6 +22,7 @@ services:
      - .env
    environment:
      MINIO_ROOT_USER: minio
+     MINIO_ROOT_PASSWORD: ${AWS_SECRET_ACCESS_KEY:?Set AWS_SECRET_ACCESS_KEY in .env, see .env.example}
    command: server /data --console-address ":9001"
    healthcheck:
      test: ["CMD", "silo", "healthcheck", "ready"]
@@ -39,7 +40,7 @@ services:
      - .env
    entrypoint: >
      /bin/sh -c "
-     mcli alias set myminio http://minio:9000 minio ${MINIO_ROOT_PASSWORD};
+     mcli alias set myminio http://minio:9000 minio ${AWS_SECRET_ACCESS_KEY};
      mcli mb myminio/${S3_BUCKET_NAME};
      mcli anonymous set public myminio/${S3_BUCKET_NAME};
      exit 0;

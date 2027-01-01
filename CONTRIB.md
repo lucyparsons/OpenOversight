@@ -110,12 +110,10 @@ image uploads, then you will need to add the following variables to your .env fi
 
 ```
 AWS_ACCESS_KEY_ID=minio
-AWS_SECRET_ACCESS_KEY=<YOUR MINIO PASSWORD>
+AWS_SECRET_ACCESS_KEY=<A PASSWORD OF AT LEAST 8 CHARACTERS>
 AWS_DEFAULT_REGION=us-east-1
 AWS_ENDPOINT_URL=http://minio:9000
 S3_BUCKET_NAME=openoversight-test
-MINIO_ROOT_USER=minio
-MINIO_ROOT_PASSWORD=<SAME MINIO PASSWORD>
 ```
 
 Now when you run `make dev` as usual in the same session, you will be able to submit images to
