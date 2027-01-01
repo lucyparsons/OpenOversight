@@ -50,9 +50,9 @@ repos:
             - --quiet
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.15.4
+    rev: v0.17.5
     hooks:
-      - id: ruff
+      - id: ruff-check
         types_or: [python,pyi]
         args:
           - --fix
@@ -61,10 +61,10 @@ repos:
       - id: ruff-format
         types_or: [python,pyi]
         args:
-          - --target-version=py311
+          - --target-version=py312
 
   - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v1.19.1
+    rev: v2.4.1
     hooks:
       - id: mypy
 
@@ -87,3 +87,8 @@ repos:
           - --profile=jinja
           - --use-gitignore
           - --ignore=H006,T028,H031,H011
+
+  - repo: https://github.com/rhysd/actionlint
+    rev: v1.7.12
+    hooks:
+      - id: actionlint

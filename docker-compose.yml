@@ -8,8 +8,11 @@ secrets:
     file: ./service_account_key.json
 
 services:
+ # minio/minio was removed from Docker Hub, so we use Silo, a community-maintained
+ # fork that keeps the MINIO_* variables and S3 API. The service keeps the
+ # name "minio" because the app's S3 endpoint is http://minio:9000.
  minio:
-   image: minio/minio
+   image: docker.io/pgsty/silo:RELEASE.2026-12-16T00-00-00Z
    volumes:
      - minio:/data
    ports:
@@ -19,15 +22,17 @@ services:
      - .env
    environment:
      MINIO_ROOT_USER: minio
+     MINIO_ROOT_PASSWORD: ${AWS_SECRET_ACCESS_KEY:?Set AWS_SECRET_ACCESS_KEY in .env, see .env.example}
    command: server /data --console-address ":9001"
    healthcheck:
-     test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+     test: ["CMD", "silo", "healthcheck", "ready"]
      interval: 30s
      timeout: 20s
      retries: 3
 
  createbucket:
-   image: minio/mc
+   # The standard Silo image bundles the mcli client, so reuse it here.
+   image: docker.io/pgsty/silo:RELEASE.2026-12-16T00-00-00Z
    depends_on:
      minio:
        condition: service_healthy
@@ -35,9 +40,9 @@ services:
      - .env
    entrypoint: >
      /bin/sh -c "
-     /usr/bin/mc alias set myminio http://minio:9000 minio ${MINIO_ROOT_PASSWORD};
-     /usr/bin/mc mb myminio/${S3_BUCKET_NAME};
-     /usr/bin/mc anonymous set public myminio/${S3_BUCKET_NAME};
+     mcli alias set myminio http://minio:9000 minio ${AWS_SECRET_ACCESS_KEY};
+     mcli mb myminio/${S3_BUCKET_NAME};
+     mcli anonymous set public myminio/${S3_BUCKET_NAME};
      exit 0;
      "
 
