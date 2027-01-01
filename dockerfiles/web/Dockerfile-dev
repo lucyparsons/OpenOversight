@@ -16,6 +16,7 @@ RUN apt-get update && \
         ca-certificates \
         curl \
         gcc \
+        make \
         libjpeg62-turbo-dev \
         zlib1g-dev \
         xvfb libpq-dev python3-dev graphviz-dev graphviz && \
