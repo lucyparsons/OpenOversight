@@ -1,4 +1,4 @@
-ARG PYTHON_VERSION=3.11
+ARG PYTHON_VERSION=3.12
 FROM python:${PYTHON_VERSION}-slim-bookworm as base
 ARG PYTHON_VERSION
 RUN echo "Building image based on python $PYTHON_VERSION"

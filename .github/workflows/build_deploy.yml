@@ -16,7 +16,7 @@ env:
   docker_name: ${{ github.ref_type == 'tag' && 'stable' || 'latest' }}
   # release version if it is a release
   release_version: ${{ github.ref_type == 'tag' && github.ref_name || 'latest'}}
-  python_version: "3.11"
+  python_version: "3.12"
 
 jobs:
   push_to_registry:

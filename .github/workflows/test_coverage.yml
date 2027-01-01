@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v6
       - name: Run tests
         run: |
-          PYTHON_VERSION=3.11 make test_with_version
+          PYTHON_VERSION=3.12 make test_with_version
       - name: Upload Coverage Results
         uses: coverallsapp/github-action@v2
         with:

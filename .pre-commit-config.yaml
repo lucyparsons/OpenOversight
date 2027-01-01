@@ -61,7 +61,7 @@ repos:
       - id: ruff-format
         types_or: [python,pyi]
         args:
-          - --target-version=py311
+          - --target-version=py312
 
   - repo: https://github.com/pre-commit/mirrors-mypy
     rev: v2.4.1
